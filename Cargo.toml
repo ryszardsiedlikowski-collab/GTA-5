@@ -1,0 +1,31 @@
+[package]
+name = "gta5-rust-city"
+version = "0.1.0"
+edition = "2021"
+description = "GTA 5: Rust City - fanowski homage serii GTA w 3D, napisany w Rust na silniku Bevy"
+license = "MIT"
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = [
+    "bevy_winit",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_asset",
+    "bevy_scene",
+    "bevy_sprite",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_ui_render",
+    "multi_threaded",
+    "x11",
+    "default_font",
+] }
+
+# Szybsze (i grywalne) buildy deweloperskie
+[profile.dev]
+opt-level = 1
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 3
